@@ -24,9 +24,9 @@ page. Layout and interactive checks need the preview in a browser and are not ve
 
 | Path | Page | Status | Text | Images | Layout (390px / 1440px) |
 |---|---|---|---|---|---|
-| `/` | AllRoad | 200 | pass | pending download (8) | not verified |
-| `/About` | About | 200 | pass | pending download (2) | not verified |
-| `/Services` | Services | 200 | pass | pending download (5) | not verified |
+| `/` | AllRoad | 200 | pass | pass (8) | not verified |
+| `/About` | About | 200 | pass | pass (2) | not verified |
+| `/Services` | Services | 200 | pass | pass (5) | not verified |
 | `/Contact` | Contact | 200 | pass | pass (none) (0) | not verified |
 | `/GetQuote` | Get Quote | 200 | pass | pass (none) (0) | not verified |
 | `/CookiePolicy` | Cookie Policy | 200 | pass | pass (none) (0) | not verified |
@@ -36,18 +36,18 @@ page. Layout and interactive checks need the preview in a browser and are not ve
 | `/SecurityPolicy` | Security Policy | 200 | pass | pass (none) (0) | not verified |
 | `/Testimonials` | Testimonials | 200 | pass | pass (none) (0) | not verified |
 | `/TrackOrder` | Track Order | 200 | pass | pass (none) (0) | not verified |
-| `/Blog` | Blog | 200 | pass | pending download (6) | not verified |
-| `/Blog/sea-freight-trends-2025` | Sea Freight Trends 2025 | 200 | pass | pending download (1) | not verified |
-| `/Blog/road-freight-balkans` | Road Freight Balkans | 200 | pass | pending download (1) | not verified |
-| `/Blog/multimodal-transport-benefits` | Multimodal Transport Benefits | 200 | pass | pending download (1) | not verified |
-| `/Blog/cargo-insurance-guide` | Cargo Insurance Guide | 200 | pass | pending download (1) | not verified |
-| `/Blog/rail-europe-asia` | Rail Europe Asia | 200 | pass | pending download (1) | not verified |
-| `/Blog/sustainability-logistics` | Sustainability Logistics | 200 | pass | pending download (1) | not verified |
-| `/services/road` | Road | 200 | pass | pending download (2) | not verified |
-| `/services/sea` | Sea | 200 | pass | pending download (2) | not verified |
-| `/services/rail` | Rail | 200 | pass | pending download (2) | not verified |
-| `/services/multimodal` | Multimodal | 200 | pass | pending download (2) | not verified |
-| `/services/insurance` | Insurance | 200 | pass | pending download (2) | not verified |
+| `/Blog` | Blog | 200 | pass | pass (6) | not verified |
+| `/Blog/sea-freight-trends-2025` | Sea Freight Trends 2025 | 200 | pass | pass (1) | not verified |
+| `/Blog/road-freight-balkans` | Road Freight Balkans | 200 | pass | pass (1) | not verified |
+| `/Blog/multimodal-transport-benefits` | Multimodal Transport Benefits | 200 | pass | pass (1) | not verified |
+| `/Blog/cargo-insurance-guide` | Cargo Insurance Guide | 200 | pass | pass (1) | not verified |
+| `/Blog/rail-europe-asia` | Rail Europe Asia | 200 | pass | pass (1) | not verified |
+| `/Blog/sustainability-logistics` | Sustainability Logistics | 200 | pass | pass (1) | not verified |
+| `/services/road` | Road | 200 | pass | pass (2) | not verified |
+| `/services/sea` | Sea | 200 | pass | pass (2) | not verified |
+| `/services/rail` | Rail | 200 | pass | pass (2) | not verified |
+| `/services/multimodal` | Multimodal | 200 | pass | pass (2) | not verified |
+| `/services/insurance` | Insurance | 200 | pass | pass (2) | not verified |
 
 `/Home` serves the same page as `/` (the live site redirects `/` to `/Home`).
 
@@ -66,8 +66,9 @@ image download and a side-by-side visual check.
 
 All 9 images are listed in `site/assets-manifest.json` with their original source (2 logo files on
 Base44's media host, 7 photos from Unsplash, each kept at the largest size the site used).
-The build environment could not download them, so the **Fetch images** workflow
-(Actions tab → Fetch images → Run workflow) downloads them into `site/images/` and commits them.
+They were downloaded into `site/images/` by the **Fetch images** workflow on 2026-12-09
+(commit 86bb495). All 9 files are real PNG/SVG/JPEG files, and all 149 image references in the
+built pages point to a file that exists.
 No PDFs or other documents are linked anywhere on the live site.
 
 ## Forms and interactive parts
