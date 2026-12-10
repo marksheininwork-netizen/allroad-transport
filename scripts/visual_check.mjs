@@ -122,5 +122,31 @@ for (const r of routes) {
     report.push(row);
   }
 }
+// Interactive states: open menus, compared on the first screen
+const states = [
+  { name: 'services-menu', vp: widths[1], route: '/About', act: async p => { await p.locator('nav button', { hasText: 'Services' }).first().click(); } },
+  { name: 'company-menu', vp: widths[1], route: '/About', act: async p => { await p.locator('nav button', { hasText: 'Company' }).first().click(); } },
+  { name: 'mobile-menu', vp: widths[0], route: '/About', act: async p => { await p.locator('nav button.lg\\:hidden').first().click(); } },
+  { name: 'a11y-panel', vp: widths[1], route: '/About', act: async p => { await p.locator('button[aria-label="Accessibility options"], [data-a11y-widget] button').first().click(); } },
+];
+for (const st of states) {
+  const row = { state: st.name, width: st.vp.w };
+  try {
+    for (const [label, base] of [['live', LIVE], ['built', LOCAL]]) {
+      const ctx = await browser.newContext({ viewport: { width: st.vp.w, height: st.vp.h }, isMobile: st.vp.name === 'phone', hasTouch: st.vp.name === 'phone' });
+      const page = await ctx.newPage();
+      await page.goto(base + st.route, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await page.waitForTimeout(1500);
+      await st.act(page);
+      await page.waitForTimeout(900);
+      await page.screenshot({ path: path.join(OUT, `state.${st.name}.${label}.png`), animations: 'disabled' });
+      await ctx.close();
+    }
+    row.pixelDiffPct = pixelDiff(path.join(OUT, `state.${st.name}.live.png`), path.join(OUT, `state.${st.name}.built.png`), path.join(OUT, `state.${st.name}.diff.png`));
+  } catch (e) { row.error = String(e).slice(0, 300); }
+  console.log(JSON.stringify(row));
+  report.push(row);
+}
 fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 1));
 await browser.close(); server.close();
