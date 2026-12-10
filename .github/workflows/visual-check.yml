@@ -1,0 +1,51 @@
+name: Visual check
+
+# Renders every page of the live site and of this rebuild at phone and desktop
+# widths, compares them, and commits screenshots + report.json to the
+# `visual-results` branch. Never touches main or the live site.
+on:
+  workflow_dispatch:
+  push:
+    branches: [visual-check]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          mkdir -p /tmp/vc && cd /tmp/vc && npm init -y >/dev/null
+          npm install playwright@1.49.1 pixelmatch@5.3.0 pngjs@7.0.0
+          npx playwright install --with-deps chromium
+      - name: Render and compare
+        run: |
+          cp scripts/visual_check.mjs /tmp/vc/
+          NODE_PATH=/tmp/vc/node_modules node /tmp/vc/visual_check.mjs "$PWD/_vc"
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+      - name: Shrink screenshots
+        run: |
+          cd _vc
+          mogrify -format jpg -quality 62 -resize '900x>' *.png
+          rm -f *.png
+          du -sh .
+      - name: Publish results to visual-results branch
+        run: |
+          sha=$(git rev-parse --short HEAD)
+          mv _vc /tmp/_vc
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan visual-results
+          git rm -rq --cached . && git clean -fdq
+          cp -r /tmp/_vc/. .
+          echo "Visual check of $sha, run $GITHUB_RUN_ID" > README.md
+          git add -A && git commit -qm "Visual check results for $sha"
+          git push -f origin visual-results
