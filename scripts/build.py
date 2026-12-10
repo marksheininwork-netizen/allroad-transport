@@ -140,8 +140,13 @@ def build_page(stem, route, soup_frag_factory):
                     menu.append(a)
                 btn.insert_after(menu)
             elif txt == "My Account":
-                # Account area lived on the Base44 login; no static equivalent.
-                btn.decompose()
+                # The account area lived on the Base44 login, which has no static
+                # equivalent. Keep the button exactly as it looks so the header
+                # layout matches, and send visitors to the Contact page.
+                a = soup.new_tag("a", href="/Contact", attrs={"class": btn.get("class"), "data-account-link": ""})
+                for child in list(btn.contents):
+                    a.append(child.extract())
+                btn.replace_with(a)
             elif "lg:hidden" in (btn.get("class") or []):
                 btn["data-mobile-toggle"] = ""
                 btn["aria-label"] = "Open menu"
@@ -233,7 +238,12 @@ def build_page(stem, route, soup_frag_factory):
         # Replace Radix select (button + hidden native select) with a real select
         for combo in f.find_all("button", attrs={"role": "combobox"}):
             native = combo.find_next("select")
-            sel = soup.new_tag("select", attrs={"class": " ".join(combo.get("class")) + " bg-transparent"})
+            # Same box as the original Radix trigger: placeholder in the muted
+            # colour and the same chevron icon on the right.
+            wrap = soup.new_tag("div", attrs={"class": "relative"})
+            sel = soup.new_tag("select", attrs={"class": " ".join(combo.get("class")) + " bg-transparent appearance-none pr-9 select-like",
+                                                "required": ""})
+            chev = combo.find("svg")
             opt = soup.new_tag("option", value="")
             opt.string = combo.get_text(strip=True) or "Select a service"
             sel.append(opt)
@@ -244,7 +254,12 @@ def build_page(stem, route, soup_frag_factory):
                         no.string = o.get_text(strip=True) or o["value"]
                         sel.append(no)
                 native.decompose()
-            combo.replace_with(sel)
+            wrap.append(sel)
+            if chev:
+                chev = chev.extract()
+                chev["class"] = (chev.get("class") or []) + ["absolute", "right-3", "top-1/2", "-translate-y-1/2", "pointer-events-none"]
+                wrap.append(chev)
+            combo.replace_with(wrap)
         # name + id + label wiring
         n = 0
         for lab in f.find_all("label"):
