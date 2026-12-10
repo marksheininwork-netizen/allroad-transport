@@ -74,6 +74,22 @@ NAV = [
 ]
 
 
+X_PATHS = '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>'
+CHEVRON_PATHS = '<path d="m6 9 6 6 6-6"></path>'
+LOGIN_PATHS = ('<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline>'
+               '<line x1="15" x2="3" y1="12" y2="12"></line>')
+MOBILE_ACCOUNT_CLS = ("inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none "
+                      "focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 "
+                      "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 shadow h-8 px-3 w-full bg-amber "
+                      "hover:bg-amber-dark text-white text-xs gap-1.5 rounded-none font-semibold")
+
+
+def svg_icon(name, inner, cls):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" '
+            'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+            'class="lucide lucide-%s %s" aria-hidden="true">%s</svg>' % (name, cls, inner))
+
+
 def clean_style(tag):
     st = tag.get("style")
     if not st:
@@ -151,6 +167,8 @@ def build_page(stem, route, soup_frag_factory):
                 btn["data-mobile-toggle"] = ""
                 btn["aria-label"] = "Open menu"
                 btn["aria-expanded"] = "false"
+                # Live shows an X while the menu is open
+                btn.append(BeautifulSoup(svg_icon("x", X_PATHS, "w-5 h-5 hidden"), "html.parser"))
             elif "mr-2" in (btn.get("class") or []) and not txt:
                 btn["data-search-toggle"] = ""
                 btn["aria-label"] = "Search"
@@ -165,6 +183,7 @@ def build_page(stem, route, soup_frag_factory):
                     "class": "w-full flex items-center justify-between px-6 py-3.5 text-sm text-white/60 hover:text-white transition-colors",
                     "data-mobile-sub": label, "type": "button"})
                 b.string = label
+                b.append(BeautifulSoup(svg_icon("chevron-down", CHEVRON_PATHS, "w-3.5 h-3.5 transition-transform"), "html.parser"))
                 sub = soup.new_tag("div", attrs={"class": "bg-black/20 border-l-2 border-amber/30 ml-6 hidden",
                                                  "data-mobile-submenu": label})
                 for l2, h2 in target:
@@ -182,6 +201,11 @@ def build_page(stem, route, soup_frag_factory):
                 a.string = label
                 wrap.append(a)
             mm.append(wrap)
+        # My Account block at the end of the live mobile menu (sent to Contact,
+        # as the desktop button is)
+        acc = BeautifulSoup('<div class="px-6 pt-3"><a href="/Contact" data-account-link class="' + MOBILE_ACCOUNT_CLS + '">'
+                            + svg_icon("log-in", LOGIN_PATHS, "w-3.5 h-3.5") + 'My Account</a></div>', "html.parser")
+        mm.append(acc)
         nav.append(mm)
 
     # Fixed widgets: cookie banner, accessibility button, chat button
@@ -192,7 +216,7 @@ def build_page(stem, route, soup_frag_factory):
             d["data-cookie-banner"] = ""
             d["hidden"] = ""
             for b in d.find_all("button"):
-                b["data-cookie-choice"] = "accepted" if "Accept" in b.get_text() else "declined"
+                b["data-cookie-choice"] = "all" if "Accept" in b.get_text() else "essential"
         elif d.find("button", attrs={"aria-label": "Accessibility options"}):
             d["data-a11y-widget"] = ""
             d.find("button", attrs={"aria-label": "Accessibility options"})["data-a11y-toggle"] = ""
