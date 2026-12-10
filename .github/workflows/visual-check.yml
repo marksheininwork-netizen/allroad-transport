@@ -33,10 +33,18 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
       - name: Shrink screenshots
         run: |
-          cd _vc
-          mogrify -format jpg -quality 62 -resize '900x>' *.png
-          rm -f *.png
-          du -sh .
+          pip install --quiet pillow
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          for f in glob.glob('_vc/*.png'):
+              im = Image.open(f).convert('RGB')
+              if im.width > 900:
+                  im = im.resize((900, round(im.height * 900 / im.width)))
+              im.save(f[:-4] + '.jpg', quality=62)
+              os.remove(f)
+          PY
+          du -sh _vc
       - name: Publish results to visual-results branch
         run: |
           sha=$(git rev-parse --short HEAD)

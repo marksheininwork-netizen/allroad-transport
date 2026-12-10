@@ -100,7 +100,11 @@ for (const r of routes) {
       for (const [label, base] of [['live', LIVE], ['built', LOCAL]]) {
         const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: vp.name === 'phone', hasTouch: vp.name === 'phone' });
         const page = await ctx.newPage();
-        const resp = await page.goto(base + r, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        let resp;
+        for (let t = 0; t < 3; t++) {
+          try { resp = await page.goto(base + r, { waitUntil: 'domcontentloaded', timeout: 60000 }); break; }
+          catch (e) { if (t === 2) throw e; await page.waitForTimeout(3000); }
+        }
         row[label + 'Status'] = resp ? resp.status() : 0;
         await settle(page);
         res[label] = await page.evaluate(geomFn);
