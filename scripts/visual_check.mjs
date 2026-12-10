@@ -126,8 +126,22 @@ for (const r of routes) {
 const states = [
   { name: 'services-menu', vp: widths[1], route: '/About', act: async p => { await p.locator('nav button', { hasText: 'Services' }).first().click(); } },
   { name: 'company-menu', vp: widths[1], route: '/About', act: async p => { await p.locator('nav button', { hasText: 'Company' }).first().click(); } },
-  { name: 'mobile-menu', vp: widths[0], route: '/About', act: async p => { await p.locator('nav button.lg\\:hidden').first().click(); } },
-  { name: 'a11y-panel', vp: widths[1], route: '/About', act: async p => { await p.locator('button[aria-label="Accessibility options"], [data-a11y-widget] button').first().click(); } },
+  { name: 'search-open', vp: widths[1], route: '/About', dump: 'nav', act: async p => { await p.locator('nav button.mr-2').first().click(); } },
+  { name: 'mobile-menu', vp: widths[0], route: '/About', dump: 'nav', act: async p => { await p.locator('nav button.lg\\:hidden').first().click(); } },
+  { name: 'mobile-menu-services', vp: widths[0], route: '/About', act: async p => {
+      await p.locator('nav button.lg\\:hidden').first().click(); await p.waitForTimeout(400);
+      await p.locator('nav div.lg\\:hidden button', { hasText: 'Services' }).first().click(); } },
+  { name: 'a11y-panel', vp: widths[1], route: '/About', dump: 'div.fixed.right-4', act: async p => { await p.locator('button[aria-label="Accessibility options"]').first().click(); } },
+  { name: 'a11y-bold-larger', vp: widths[1], route: '/About', act: async p => {
+      await p.locator('button[aria-label="Accessibility options"]').first().click(); await p.waitForTimeout(400);
+      await p.locator('div.fixed.right-4 button', { hasText: 'Larger' }).first().click(); await p.waitForTimeout(200);
+      await p.locator('div.fixed.right-4 button', { hasText: 'Bold Text' }).first().click(); await p.waitForTimeout(200);
+      await p.locator('div.fixed.right-4 button', { hasText: 'Grayscale' }).first().click(); } },
+  { name: 'blog-like', vp: widths[1], route: '/Blog', dump: 'section[aria-label], [data-sonner-toaster], [data-toast-host]', act: async p => {
+      await p.locator('article button', { hasText: 'likes' }).first().scrollIntoViewIfNeeded();
+      await p.locator('article button', { hasText: 'likes' }).first().click(); await p.waitForTimeout(300); } },
+  { name: 'blog-write', vp: widths[1], route: '/Blog', dump: 'main form, #root form', act: async p => { await p.getByText('Write a Post').first().click(); } },
+  { name: 'testimonials-share', vp: widths[1], route: '/Testimonials', dump: 'main form, #root form', act: async p => { await p.getByText('Share Your Experience').first().click(); } },
 ];
 for (const st of states) {
   const row = { state: st.name, width: st.vp.w };
@@ -138,9 +152,13 @@ for (const st of states) {
       await page.goto(base + st.route, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await page.waitForLoadState('networkidle').catch(() => {});
       await page.waitForTimeout(1500);
-      await st.act(page);
+      await st.act(page).catch(e => { row[label + 'ActError'] = String(e).slice(0, 200); });
       await page.waitForTimeout(900);
       await page.screenshot({ path: path.join(OUT, `state.${st.name}.${label}.png`), animations: 'disabled' });
+      if (st.dump) {
+        const html = await page.evaluate(sel => Array.from(document.querySelectorAll(sel)).map(e => e.outerHTML).join('\n\n'), st.dump).catch(e => String(e));
+        fs.writeFileSync(path.join(OUT, `dump.${st.name}.${label}.html`), html || '(nothing matched)');
+      }
       await ctx.close();
     }
     row.pixelDiffPct = pixelDiff(path.join(OUT, `state.${st.name}.live.png`), path.join(OUT, `state.${st.name}.built.png`), path.join(OUT, `state.${st.name}.diff.png`));
