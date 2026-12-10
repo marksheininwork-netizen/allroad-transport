@@ -1,0 +1,170 @@
+{
+ "/": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 8,
+  "title_same": true
+ },
+ "/About": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 2,
+  "title_same": true
+ },
+ "/Services": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 5,
+  "title_same": true
+ },
+ "/Contact": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 0,
+  "title_same": true
+ },
+ "/GetQuote": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 0,
+  "title_same": true
+ },
+ "/CookiePolicy": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 0,
+  "title_same": true
+ },
+ "/PrivacyPolicy": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 0,
+  "title_same": true
+ },
+ "/TermsConditions": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 0,
+  "title_same": true
+ },
+ "/Accessibility": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 0,
+  "title_same": true
+ },
+ "/SecurityPolicy": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 0,
+  "title_same": true
+ },
+ "/Testimonials": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 0,
+  "title_same": true
+ },
+ "/TrackOrder": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 0,
+  "title_same": true
+ },
+ "/Blog": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 6,
+  "title_same": true
+ },
+ "/Blog/sea-freight-trends-2025": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 1,
+  "title_same": true
+ },
+ "/Blog/road-freight-balkans": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 1,
+  "title_same": true
+ },
+ "/Blog/multimodal-transport-benefits": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 1,
+  "title_same": true
+ },
+ "/Blog/cargo-insurance-guide": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 1,
+  "title_same": true
+ },
+ "/Blog/rail-europe-asia": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 1,
+  "title_same": true
+ },
+ "/Blog/sustainability-logistics": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 1,
+  "title_same": true
+ },
+ "/services/road": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 2,
+  "title_same": true
+ },
+ "/services/sea": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 2,
+  "title_same": true
+ },
+ "/services/rail": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 2,
+  "title_same": true
+ },
+ "/services/multimodal": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 2,
+  "title_same": true
+ },
+ "/services/insurance": {
+  "main": [],
+  "footer": [],
+  "img_alts_same": true,
+  "img_count": 2,
+  "title_same": true
+ }
+}
