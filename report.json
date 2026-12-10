@@ -1,0 +1,1704 @@
+[
+ {
+  "route": "/",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 7603,
+  "builtHeight": 7603,
+  "geom": {
+   "liveEls": 90,
+   "builtEls": 82,
+   "matched": 80,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0.06,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 5025,
+  "builtHeight": 5025,
+  "geom": {
+   "liveEls": 95,
+   "builtEls": 87,
+   "matched": 84,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0.05,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/About",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 4966,
+  "builtHeight": 4966,
+  "geom": {
+   "liveEls": 72,
+   "builtEls": 64,
+   "matched": 62,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/About",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2706,
+  "builtHeight": 2706,
+  "geom": {
+   "liveEls": 78,
+   "builtEls": 70,
+   "matched": 67,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Services",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 5178,
+  "builtHeight": 5178,
+  "geom": {
+   "liveEls": 78,
+   "builtEls": 70,
+   "matched": 68,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0.08,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Services",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3015,
+  "builtHeight": 3015,
+  "geom": {
+   "liveEls": 83,
+   "builtEls": 75,
+   "matched": 72,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0.51,
+  "topPixelDiffPct": 0.08
+ },
+ {
+  "route": "/Contact",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3587,
+  "builtHeight": 3587,
+  "geom": {
+   "liveEls": 75,
+   "builtEls": 67,
+   "matched": 65,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Contact",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1998,
+  "builtHeight": 1998,
+  "geom": {
+   "liveEls": 80,
+   "builtEls": 72,
+   "matched": 69,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/GetQuote",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3011,
+  "builtHeight": 3011,
+  "geom": {
+   "liveEls": 78,
+   "builtEls": 70,
+   "matched": 66,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|Select a service",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "SELECT|Select a service Sea Freight Road Freight Rail Freight Multimodal Transport Carg",
+    "TEXTAREA|Any specific requirements, timelines, or special handling instructions...",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/GetQuote",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2020,
+  "builtHeight": 2020,
+  "geom": {
+   "liveEls": 86,
+   "builtEls": 78,
+   "matched": 73,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "BUTTON|Select a service",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "SELECT|Select a service Sea Freight Road Freight Rail Freight Multimodal Transport Carg",
+    "TEXTAREA|Any specific requirements, timelines, or special handling instructions...",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/CookiePolicy",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3952,
+  "builtHeight": 3952,
+  "geom": {
+   "liveEls": 73,
+   "builtEls": 65,
+   "matched": 63,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/CookiePolicy",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2470,
+  "builtHeight": 2470,
+  "geom": {
+   "liveEls": 78,
+   "builtEls": 70,
+   "matched": 67,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/PrivacyPolicy",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 4740,
+  "builtHeight": 4740,
+  "geom": {
+   "liveEls": 84,
+   "builtEls": 76,
+   "matched": 74,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/PrivacyPolicy",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2952,
+  "builtHeight": 2952,
+  "geom": {
+   "liveEls": 89,
+   "builtEls": 81,
+   "matched": 78,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/TermsConditions",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 5171,
+  "builtHeight": 5171,
+  "geom": {
+   "liveEls": 78,
+   "builtEls": 70,
+   "matched": 68,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/TermsConditions",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3149,
+  "builtHeight": 3149,
+  "geom": {
+   "liveEls": 83,
+   "builtEls": 75,
+   "matched": 72,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Accessibility",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3963,
+  "builtHeight": 3963,
+  "geom": {
+   "liveEls": 77,
+   "builtEls": 69,
+   "matched": 67,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Accessibility",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2340,
+  "builtHeight": 2340,
+  "geom": {
+   "liveEls": 82,
+   "builtEls": 74,
+   "matched": 71,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/SecurityPolicy",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 4114,
+  "builtHeight": 4114,
+  "geom": {
+   "liveEls": 70,
+   "builtEls": 62,
+   "matched": 60,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/SecurityPolicy",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2410,
+  "builtHeight": 2410,
+  "geom": {
+   "liveEls": 75,
+   "builtEls": 67,
+   "matched": 64,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Testimonials",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 4120,
+  "builtHeight": 4120,
+  "geom": {
+   "liveEls": 77,
+   "builtEls": 69,
+   "matched": 67,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Testimonials",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2043,
+  "builtHeight": 2043,
+  "geom": {
+   "liveEls": 82,
+   "builtEls": 74,
+   "matched": 71,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/TrackOrder",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2168,
+  "builtHeight": 2168,
+  "geom": {
+   "liveEls": 58,
+   "builtEls": 50,
+   "matched": 47,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "INPUT|Enter tracking number (e.g. AR-2024-00892)",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/TrackOrder",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1541,
+  "builtHeight": 1541,
+  "geom": {
+   "liveEls": 63,
+   "builtEls": 55,
+   "matched": 51,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "INPUT|Enter tracking number (e.g. AR-2024-00892)",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 4988,
+  "builtHeight": 4988,
+  "geom": {
+   "liveEls": 132,
+   "builtEls": 124,
+   "matched": 92,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 5 stars",
+    "BUTTON|Rate 5 stars",
+    "BUTTON|Rate 5 stars",
+    "BUTTON|Rate 5 stars",
+    "BUTTON|Rate 5 stars",
+    "BUTTON|Rate 5 stars",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0.32,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2181,
+  "builtHeight": 2181,
+  "geom": {
+   "liveEls": 137,
+   "builtEls": 129,
+   "matched": 96,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 1 star",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 2 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 3 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 4 stars",
+    "BUTTON|Rate 5 stars",
+    "BUTTON|Rate 5 stars",
+    "BUTTON|Rate 5 stars",
+    "BUTTON|Rate 5 stars",
+    "BUTTON|Rate 5 stars",
+    "BUTTON|Rate 5 stars",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0.05,
+  "topPixelDiffPct": 0.07
+ },
+ {
+  "route": "/Blog/sea-freight-trends-2025",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3315,
+  "builtHeight": 3315,
+  "geom": {
+   "liveEls": 68,
+   "builtEls": 60,
+   "matched": 58,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/sea-freight-trends-2025",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2023,
+  "builtHeight": 2023,
+  "geom": {
+   "liveEls": 73,
+   "builtEls": 65,
+   "matched": 62,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/road-freight-balkans",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2875,
+  "builtHeight": 2875,
+  "geom": {
+   "liveEls": 66,
+   "builtEls": 58,
+   "matched": 56,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/road-freight-balkans",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1833,
+  "builtHeight": 1833,
+  "geom": {
+   "liveEls": 71,
+   "builtEls": 63,
+   "matched": 60,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/multimodal-transport-benefits",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2621,
+  "builtHeight": 2621,
+  "geom": {
+   "liveEls": 63,
+   "builtEls": 55,
+   "matched": 53,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/multimodal-transport-benefits",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1643,
+  "builtHeight": 1643,
+  "geom": {
+   "liveEls": 68,
+   "builtEls": 60,
+   "matched": 57,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/cargo-insurance-guide",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2821,
+  "builtHeight": 2821,
+  "geom": {
+   "liveEls": 68,
+   "builtEls": 60,
+   "matched": 58,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/cargo-insurance-guide",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1767,
+  "builtHeight": 1767,
+  "geom": {
+   "liveEls": 73,
+   "builtEls": 65,
+   "matched": 62,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/rail-europe-asia",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2670,
+  "builtHeight": 2670,
+  "geom": {
+   "liveEls": 68,
+   "builtEls": 60,
+   "matched": 58,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/rail-europe-asia",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1789,
+  "builtHeight": 1789,
+  "geom": {
+   "liveEls": 73,
+   "builtEls": 65,
+   "matched": 62,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/sustainability-logistics",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 2695,
+  "builtHeight": 2695,
+  "geom": {
+   "liveEls": 66,
+   "builtEls": 58,
+   "matched": 56,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/Blog/sustainability-logistics",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1657,
+  "builtHeight": 1657,
+  "geom": {
+   "liveEls": 71,
+   "builtEls": 63,
+   "matched": 60,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/services/road",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3509,
+  "builtHeight": 3509,
+  "geom": {
+   "liveEls": 62,
+   "builtEls": 54,
+   "matched": 52,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0.11,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/services/road",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1929,
+  "builtHeight": 1929,
+  "geom": {
+   "liveEls": 68,
+   "builtEls": 60,
+   "matched": 57,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0.03,
+  "topPixelDiffPct": 0.01
+ },
+ {
+  "route": "/services/sea",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3391,
+  "builtHeight": 3391,
+  "geom": {
+   "liveEls": 62,
+   "builtEls": 54,
+   "matched": 52,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/services/sea",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1881,
+  "builtHeight": 1881,
+  "geom": {
+   "liveEls": 68,
+   "builtEls": 60,
+   "matched": 57,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/services/rail",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3385,
+  "builtHeight": 3385,
+  "geom": {
+   "liveEls": 62,
+   "builtEls": 54,
+   "matched": 52,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/services/rail",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1881,
+  "builtHeight": 1881,
+  "geom": {
+   "liveEls": 68,
+   "builtEls": 60,
+   "matched": 57,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/services/multimodal",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3397,
+  "builtHeight": 3397,
+  "geom": {
+   "liveEls": 62,
+   "builtEls": 54,
+   "matched": 52,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/services/multimodal",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1861,
+  "builtHeight": 1861,
+  "geom": {
+   "liveEls": 68,
+   "builtEls": 60,
+   "matched": 57,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/services/insurance",
+  "width": 390,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 3377,
+  "builtHeight": 3377,
+  "geom": {
+   "liveEls": 62,
+   "builtEls": 54,
+   "matched": 52,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Open menu",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "route": "/services/insurance",
+  "width": 1440,
+  "liveStatus": 200,
+  "builtStatus": 200,
+  "liveHeight": 1887,
+  "builtHeight": 1887,
+  "geom": {
+   "liveEls": 68,
+   "builtEls": 60,
+   "matched": 57,
+   "moved": 0,
+   "diffs": [],
+   "missingInBuilt": [
+    "BUTTON|My Account",
+    "P|We use cookies",
+    "P|ALLROAD d.o.o. uses cookies to improve your experience and analyze site usage. B",
+    "A|Cookie Policy",
+    "A|Privacy Policy",
+    "A|Terms & Conditions",
+    "BUTTON|Decline",
+    "BUTTON|Accept All",
+    "BUTTON|Accessibility options",
+    "BUTTON|Chat with us"
+   ],
+   "extraInBuilt": [
+    "BUTTON|Search",
+    "A|My Account",
+    "A|Chat with us"
+   ]
+  },
+  "pixelDiffPct": 0,
+  "topPixelDiffPct": 0
+ },
+ {
+  "state": "services-menu",
+  "width": 1440,
+  "pixelDiffPct": 0
+ },
+ {
+  "state": "company-menu",
+  "width": 1440,
+  "pixelDiffPct": 0
+ },
+ {
+  "state": "search-open",
+  "width": 1440,
+  "pixelDiffPct": 0
+ },
+ {
+  "state": "mobile-menu",
+  "width": 390,
+  "pixelDiffPct": 0
+ },
+ {
+  "state": "mobile-menu-services",
+  "width": 390,
+  "pixelDiffPct": 0
+ },
+ {
+  "state": "a11y-panel",
+  "width": 1440,
+  "pixelDiffPct": 0
+ },
+ {
+  "state": "a11y-bold-larger",
+  "width": 1440,
+  "pixelDiffPct": 1.55
+ },
+ {
+  "state": "blog-like",
+  "width": 1440,
+  "pixelDiffPct": 0.12
+ },
+ {
+  "state": "blog-write",
+  "width": 1440,
+  "pixelDiffPct": 0
+ },
+ {
+  "state": "testimonials-share",
+  "width": 1440,
+  "pixelDiffPct": 0
+ }
+]
