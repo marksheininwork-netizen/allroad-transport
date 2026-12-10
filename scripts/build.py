@@ -243,16 +243,36 @@ def build_page(stem, route, soup_frag_factory):
                     break
             if cat:
                 art["data-category"] = cat
-    # Buttons that opened builder forms -> email
+    # "Write a Post" and "Share Your Experience" open the same forms as on the
+    # live site (site.js); like the original, what visitors add stays in their
+    # own browser.
     for b in main.find_all("button"):
         t = b.get_text(strip=True)
-        if t in ("Write a Post", "Share Your Experience"):
-            subj = "Blog post submission" if t == "Write a Post" else "Client testimonial"
-            a = soup.new_tag("a", href=f"mailto:info@allroad-transport.com?subject={subj.replace(' ', '%20')}",
-                             attrs={"class": " ".join(b.get("class"))})
-            for ch in list(b.contents):
-                a.append(ch)
-            b.replace_with(a)
+        if t == "Write a Post":
+            b["type"] = "button"; b["data-blog-write"] = ""; b["aria-expanded"] = "false"
+        elif t == "Share Your Experience":
+            b["type"] = "button"; b["data-testimonial-share"] = ""; b["aria-expanded"] = "false"
+    # Blog cards: likes and star ratings work as on the live site
+    for art in main.find_all("article"):
+        link = art.find("a", href=re.compile(r"^/Blog/[^/]+$"))
+        if not link:
+            continue
+        art["data-post-id"] = link["href"].split("/")[-1]
+        for btn in art.find_all("button"):
+            if re.search(r"\blikes?$", btn.get_text(" ", strip=True)):
+                btn["data-like"] = ""
+                btn["type"] = "button"
+        stars = art.find_all("svg", class_="lucide-star")
+        if stars and stars[0].parent.name == "button":
+            stars[0].parent.parent["data-rating"] = ""
+    # Blog post pages: the rating and likes in the header follow the visitor's
+    # own likes and ratings, as on the live site
+    m = re.match(r"^/Blog/([^/]+)$", route)
+    if m:
+        h1 = main.find("h1")
+        meta = h1.find_next_sibling("div") if h1 else None
+        if meta:
+            meta["data-post-meta"] = m.group(1)
     # Forms
     for f in main.find_all("form"):
         f["data-mail-form"] = route.strip("/") or "Home"

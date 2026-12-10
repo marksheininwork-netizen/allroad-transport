@@ -115,7 +115,7 @@
       if (!el) { el = document.createElement("style"); el.id = d[0]; document.head.appendChild(el); }
       el.textContent = v ? d[1] : "";
     };
-    var filters = function () {
+    var applyFilter = function () {
       var f = [];
       if (on.contrast) f.push("contrast(2)");
       if (on.invert) f.push("invert(1)");
@@ -131,7 +131,7 @@
       if (k === "lh") body.style.lineHeight = v ? "2.2" : "";
       if (k === "left") body.style.textAlign = v ? "left" : "";
       if (k === "mute") $$("video, audio").forEach(function (m) { m.muted = v; });
-      filters();
+      applyFilter();
     };
     var count = function () { var n = size !== 100 ? 1 : 0; Object.keys(on).forEach(function (k) { if (on[k]) n++; }); return n; };
     var sBtnCls = "flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white text-xs transition-colors";
@@ -192,6 +192,240 @@
         var cat = b.getAttribute("data-blog-filter");
         filters.forEach(function (f) { f.className = f === b ? onCls : offCls; f.setAttribute("aria-pressed", f === b ? "true" : "false"); });
         $$("article[data-category]").forEach(function (a) { a.hidden = !(cat === "All" || a.getAttribute("data-category") === cat); });
+      });
+    });
+  }
+
+  /* The live site calls a toast after a like, rating or post, but has no
+     toast area on the page, so nothing shows. Kept silent the same way. */
+  var toast = function () {};
+  var ICONS = {"plus": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus CLS\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>", "x": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x CLS\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>", "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-image CLS\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect><circle cx=\"9\" cy=\"9\" r=\"2\"></circle><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"></path></svg>", "thumb": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-thumbs-up CLS\" aria-hidden=\"true\"><path d=\"M7 10v12\"></path><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"></path></svg>", "star": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-star CLS\" aria-hidden=\"true\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"></path></svg>", "cal": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar CLS\" aria-hidden=\"true\"><path d=\"M8 2v4\"></path><path d=\"M16 2v4\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"></rect><path d=\"M3 10h18\"></path></svg>", "user": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user CLS\" aria-hidden=\"true\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"></path><circle cx=\"12\" cy=\"7\" r=\"4\"></circle></svg>", "back": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-left CLS\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg>"};
+  var icon = function (k, cls) { return ICONS[k].replace("CLS", cls); };
+  var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var safeImg = function (u) { u = String(u || ""); return /^(https:\/\/|\/|data:image\/(png|jpe?g|gif|webp);base64,)/i.test(u) ? u : ""; };
+  var DEFAULT_IMG = "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=800&q=80";
+  var LOCAL_IMG = { "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=800&q=80": "/images/photos/photo-1494412574643-ff11b0a5c1c3.jpg" };
+  var imgSrc = function (u) { return LOCAL_IMG[u] ? BASE + LOCAL_IMG[u] : safeImg(u); };
+
+  /* Blog: the same posts list the live site keeps in the visitor's browser */
+  var POSTS_KEY = "allroad_blog_posts";
+  var DEFAULT_POSTS = [{"id": "sea-freight-trends-2025", "title": "Sea Freight Trends in 2025: What Shippers Need to Know", "excerpt": "The global shipping industry is evolving rapidly. We explore key trends shaping container shipping, port congestion solutions, and what to expect in the year ahead.", "category": "Industry News", "date": "March 10, 2026", "author": "ALLROAD Team", "image": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=800&q=80", "likes": 24, "rating": 5}, {"id": "road-freight-balkans", "title": "Road Freight in the Balkans: Opportunities and Challenges", "excerpt": "Serbia's strategic position in Southeast Europe makes it a key logistics hub. We look at how ALLROAD navigates the Balkans road freight landscape.", "category": "Company", "date": "February 25, 2026", "author": "ALLROAD Team", "image": "https://images.unsplash.com/photo-1519003300449-424ad0405076?w=800&q=80", "likes": 18, "rating": 4}, {"id": "multimodal-transport-benefits", "title": "5 Benefits of Multimodal Transport for Your Supply Chain", "excerpt": "Combining sea, road, and rail transport can dramatically reduce costs and transit times. Discover how multimodal logistics can transform your supply chain.", "category": "Logistics Tips", "date": "February 8, 2026", "author": "ALLROAD Team", "image": "https://images.unsplash.com/photo-1619468129361-605ebea04b44?w=800&q=80", "likes": 31, "rating": 5}, {"id": "cargo-insurance-guide", "title": "The Complete Guide to Cargo Insurance", "excerpt": "Protecting your goods during transit is essential. This guide covers everything from all-risk policies to what to do when a claim arises.", "category": "Logistics Tips", "date": "January 20, 2026", "author": "ALLROAD Team", "image": "https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?w=800&q=80", "likes": 15, "rating": 4}, {"id": "rail-europe-asia", "title": "Rail Freight Between Europe and Asia: A Growing Alternative", "excerpt": "With sea freight delays and air freight costs rising, Europe-Asia rail corridors are gaining traction. We analyze the current state and future prospects.", "category": "Industry News", "date": "January 5, 2026", "author": "ALLROAD Team", "image": "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=800&q=80", "likes": 22, "rating": 5}, {"id": "sustainability-logistics", "title": "Sustainability in Logistics: Reducing Our Carbon Footprint", "excerpt": "The logistics industry accounts for a significant portion of global CO₂ emissions. Here's what we're doing to build a more sustainable freight operation.", "category": "Company", "date": "December 18, 2025", "author": "ALLROAD Team", "image": "https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?w=800&q=80", "likes": 19, "rating": 5}];
+  var loadPosts = function () { try { var v = store.get(POSTS_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
+  var savePosts = function (list) { store.set(POSTS_KEY, JSON.stringify(list)); };
+  var starRow = function (holder, value, cls, interactive) {
+    $$("button", holder).forEach(function (b, i) {
+      var svg = b.querySelector("svg"); if (!svg) return;
+      var lit = i < value;
+      ["text-yellow-400", "fill-yellow-400"].forEach(function (c) { svg.classList.toggle(c, lit); });
+      svg.classList.toggle("text-gray-300", !lit);
+    });
+  };
+
+  var grid = $("article[data-post-id]") && $("article[data-post-id]").parentNode;
+  if (grid) {
+    var posts = loadPosts() || DEFAULT_POSTS.slice();
+    var liked = {}, rated = {};
+    var template = grid.querySelector("article").cloneNode(true);
+    var cardFor = function (id) { return grid.querySelector('article[data-post-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); };
+    var setLikes = function (card, post) {
+      var b = card.querySelector("[data-like]"); if (!b) return;
+      var on = !!liked[post.id];
+      b.className = "flex items-center gap-1.5 text-xs font-medium transition-colors " + (on ? "text-cyan" : "text-muted-foreground hover:text-cyan");
+      b.innerHTML = icon("thumb", "w-3.5 h-3.5 " + (on ? "fill-cyan text-cyan" : "")) + esc(post.likes) + " likes";
+    };
+    var wireRating = function (card, post) {
+      var row = card.querySelector("[data-rating]"); if (!row) return;
+      var btns = $$("button", row);
+      var current = function () { return rated[post.id] || post.rating; };
+      starRow(row, current());
+      btns.forEach(function (b, i) {
+        b.setAttribute("aria-label", "Rate " + (i + 1) + " star" + (i ? "s" : ""));
+        b.addEventListener("mouseenter", function () { if (!rated[post.id]) starRow(row, i + 1); });
+        b.addEventListener("mouseleave", function () { starRow(row, current()); });
+        b.addEventListener("click", function () {
+          if (rated[post.id]) return;
+          rated[post.id] = i + 1;
+          posts = posts.map(function (p) { if (p.id === post.id) { p = Object.assign({}, p, { rating: i + 1 }); post = p; } return p; });
+          savePosts(posts); starRow(row, current());
+          toast("Rated " + (i + 1) + " stars!");
+        });
+      });
+    };
+    var wire = function (card, post) {
+      setLikes(card, post);
+      var lb = card.querySelector("[data-like]");
+      if (lb) lb.addEventListener("click", function () {
+        if (liked[post.id]) return;
+        liked[post.id] = true;
+        posts = posts.map(function (p) { if (p.id === post.id) { p = Object.assign({}, p, { likes: p.likes + 1 }); post = p; } return p; });
+        savePosts(posts); setLikes(card, post);
+        toast("Thanks for the like!");
+      });
+      wireRating(card, post);
+    };
+    var makeCard = function (post) {
+      var c = template.cloneNode(true);
+      c.setAttribute("data-post-id", post.id);
+      c.setAttribute("data-category", post.category);
+      $$("a", c).forEach(function (a) { if (/^\/Blog\//.test(a.getAttribute("href").replace(BASE, ""))) a.setAttribute("href", BASE + "/Blog/" + encodeURIComponent(post.id)); });
+      var im = c.querySelector("img"); im.setAttribute("src", imgSrc(post.image)); im.setAttribute("alt", post.title);
+      c.querySelector("span").textContent = post.category;
+      c.querySelector("h2").textContent = post.title;
+      c.querySelector("p").textContent = post.excerpt;
+      var meta = $$(".flex.items-center.justify-between.text-xs > span", c);
+      if (meta[0]) meta[0].lastChild.textContent = " " + post.date;
+      if (meta[1]) meta[1].lastChild.textContent = " " + post.author;
+      c.hidden = false;
+      return c;
+    };
+    // Show the visitor's own likes, ratings and posts, as the live site does
+    var known = {};
+    $$("article[data-post-id]", grid).forEach(function (c) { known[c.getAttribute("data-post-id")] = c; });
+    var firstStatic = grid.querySelector("article");
+    posts.forEach(function (p) {
+      if (known[p.id]) wire(known[p.id], p);
+      else { var c = makeCard(p); grid.insertBefore(c, firstStatic); wire(c, p); }
+    });
+    var refilter = function () { var on = $("[data-blog-filter][aria-pressed=true]"); if (on) on.click(); };
+
+    var wBtn = $("[data-blog-write]");
+    if (wBtn) {
+      var wSection = null, draft = { title: "", category: "Industry News", excerpt: "", content: "", image: "" };
+      var catBar = $("[data-blog-filter]").closest("section");
+      var fld = "flex w-full border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm rounded-none h-11 bg-white/8 border-white/10 text-white placeholder:text-white/30";
+      var area = "flex min-h-[60px] w-full border px-3 py-2 text-base shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm rounded-none resize-none bg-white/8 border-white/10 text-white placeholder:text-white/30";
+      var lab = "font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs text-white/40 uppercase tracking-wider";
+      var setBtn = function (open) {
+        wBtn.innerHTML = (open ? icon("x", "w-4 h-4") : icon("plus", "w-4 h-4")) + (open ? "Cancel" : "Write a Post");
+        wBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      var closeForm = function () { if (wSection) { wSection.remove(); wSection = null; } setBtn(false); };
+      wBtn.addEventListener("click", function () {
+        if (wSection) { closeForm(); return; }
+        wSection = document.createElement("section");
+        wSection.className = "py-10 bg-navy-light border-b border-white/8";
+        var cats = ["Industry News", "Company", "Logistics Tips"].map(function (c) { return '<option value="' + c + '"' + (draft.category === c ? " selected" : "") + ">" + c + "</option>"; }).join("");
+        wSection.innerHTML = '<div class="max-w-2xl mx-auto px-6 sm:px-10"><h2 class="font-syne font-bold text-xl text-white mb-5">Submit Your Blog Post</h2><form class="space-y-4">' +
+          '<div class="space-y-1.5"><label class="' + lab + '" for="bp-title">Title *</label><input id="bp-title" name="title" class="' + fld + '" placeholder="Your post title..." required></div>' +
+          '<div class="space-y-1.5"><label class="' + lab + '" for="bp-cat">Category</label><select id="bp-cat" name="category" class="w-full h-11 border border-white/10 bg-white/8 px-3 text-sm text-white focus-visible:outline-none">' + cats + '</select></div>' +
+          '<div class="space-y-1.5"><label class="' + lab + '" for="bp-img">Cover Image</label><input type="file" accept="image/*" class="hidden" data-bp-file><div class="flex gap-2 items-center"><button type="button" data-bp-upload class="inline-flex items-center justify-center whitespace-nowrap font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border bg-background shadow-sm hover:text-accent-foreground h-9 px-4 py-2 gap-2 text-sm rounded-none border-white/20 text-white hover:bg-white/10">' + icon("image", "w-4 h-4") + ' Upload Image</button><span data-bp-preview></span></div><input id="bp-img" name="image" class="' + fld + '" placeholder="Or paste image URL: https://..."></div>' +
+          '<div class="space-y-1.5"><label class="' + lab + '" for="bp-ex">Short Excerpt *</label><textarea id="bp-ex" name="excerpt" rows="2" class="' + area + '" placeholder="A brief summary of your post..." required></textarea></div>' +
+          '<div class="space-y-1.5"><label class="' + lab + '" for="bp-body">Full Content</label><textarea id="bp-body" name="content" rows="8" class="' + area + '" placeholder="Write your full article here. Use **bold** for headings and - for bullet points."></textarea></div>' +
+          '<button type="submit" class="inline-flex items-center justify-center whitespace-nowrap text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 shadow h-9 px-4 py-2 bg-cyan hover:bg-cyan-dark text-white gap-2 rounded-none font-semibold">' + icon("plus", "w-4 h-4") + ' Publish Post</button></form></div>';
+        catBar.parentNode.insertBefore(wSection, catBar.nextSibling);
+        setBtn(true);
+        var f = wSection.querySelector("form");
+        ["title", "excerpt", "content", "image"].forEach(function (k) { f.elements[k].value = draft[k]; f.elements[k].addEventListener("input", function () { draft[k] = f.elements[k].value; showPrev(); }); });
+        f.elements.category.addEventListener("change", function () { draft.category = f.elements.category.value; });
+        var prev = wSection.querySelector("[data-bp-preview]");
+        var showPrev = function () { var u = safeImg(draft.image); prev.innerHTML = u ? '<img alt="preview" class="h-10 w-16 object-cover border border-white/10">' : ""; if (u) prev.firstChild.src = u; };
+        showPrev();
+        var file = wSection.querySelector("[data-bp-file]"), up = wSection.querySelector("[data-bp-upload]");
+        up.addEventListener("click", function () { file.click(); });
+        file.addEventListener("change", function () {
+          var fl = file.files[0]; if (!fl) return;
+          up.disabled = true; up.lastChild.textContent = " Uploading...";
+          var r = new FileReader();
+          r.onload = function () { draft.image = r.result; f.elements.image.value = r.result; showPrev(); up.disabled = false; up.lastChild.textContent = " Upload Image"; toast("Image uploaded!"); };
+          r.readAsDataURL(fl);
+        });
+        f.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!draft.title.trim()) return;
+          var post = Object.assign({ id: Date.now().toString() }, draft, {
+            date: new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
+            author: "Community", image: draft.image || DEFAULT_IMG, likes: 0, rating: 0 });
+          posts = [post].concat(posts); savePosts(posts);
+          var c = makeCard(post); grid.insertBefore(c, grid.firstChild); wire(c, post);
+          draft = { title: "", category: "Industry News", excerpt: "", content: "", image: "" };
+          closeForm(); refilter();
+          toast("Post published!");
+        });
+      });
+    }
+  }
+
+  /* Blog post pages: rating and likes follow the visitor's own, as on the live site */
+  var pMeta = $("[data-post-meta]");
+  if (pMeta) {
+    var mine = (loadPosts() || []).filter(function (p) { return p.id === pMeta.getAttribute("data-post-meta"); })[0];
+    if (mine) {
+      var sp = $$(":scope > span", pMeta);
+      if (sp[2]) { var s2 = ""; for (var k = 0; k < mine.rating; k++) s2 += icon("star", "w-3.5 h-3.5 text-yellow-400 fill-yellow-400"); sp[2].innerHTML = s2; }
+      if (sp[3]) sp[3].innerHTML = icon("thumb", "w-3.5 h-3.5") + " " + esc(mine.likes);
+    }
+  }
+
+  /* A post the visitor wrote themselves only exists in their browser: show it here */
+  var miss = $("[data-missing-path]");
+  var pm = location.pathname.replace(BASE, "").match(/^\/Blog\/([^\/]+)\/?$/);
+  if (miss && pm) {
+    var id = decodeURIComponent(pm[1]);
+    var post = (loadPosts() || []).filter(function (p) { return String(p.id) === id; })[0];
+    var main = $("main");
+    if (main) {
+      if (!post) {
+        main.innerHTML = '<div class="min-h-screen flex flex-col items-center justify-center font-space gap-4 bg-navy"><p class="text-white text-xl font-syne font-bold">Post not found</p><a href="' + BASE + '/Blog" class="text-cyan hover:underline flex items-center gap-2 text-sm">' + icon("back", "w-4 h-4") + ' Back to Blog</a></div>';
+      } else {
+        document.title = post.title + " | AllRoad";
+        var stars = ""; for (var q = 0; q < post.rating; q++) stars += icon("star", "w-3.5 h-3.5 text-yellow-400 fill-yellow-400");
+        var body = String(post.content || post.excerpt || "").split("\n\n").map(function (r) {
+          if (r.indexOf("**") === 0 && r.slice(-2) === "**") return '<h2 class="font-syne text-2xl font-bold text-foreground mt-10 mb-4">' + esc(r.replace(/\*\*/g, "")) + "</h2>";
+          if (r.indexOf("- ") === 0) return '<ul class="space-y-2 my-5 pl-0">' + r.split("\n").map(function (l) { return '<li class="flex items-start gap-3 text-muted-foreground text-base leading-relaxed"><span class="w-1 h-1 bg-cyan rounded-full mt-2.5 shrink-0"></span>' + esc(l.replace("- ", "")) + "</li>"; }).join("") + "</ul>";
+          return '<p class="text-muted-foreground leading-relaxed my-5 text-base">' + r.split(/(\*\*[^*]+\*\*)/g).map(function (l) { return l.indexOf("**") === 0 && l.slice(-2) === "**" ? '<strong class="text-foreground font-semibold">' + esc(l.replace(/\*\*/g, "")) + "</strong>" : esc(l); }).join("") + "</p>";
+        }).join("");
+        main.innerHTML = '<div class="font-space"><section class="relative overflow-hidden bg-navy"><div class="absolute inset-0"><img class="w-full h-full object-cover opacity-20"><div class="absolute inset-0 bg-gradient-to-t from-navy to-transparent"></div></div><div class="relative max-w-4xl mx-auto px-6 sm:px-10 pt-28 pb-16"><a href="' + BASE + '/Blog" class="inline-flex items-center gap-2 text-cyan text-sm font-medium mb-8 hover:gap-3 transition-all">' + icon("back", "w-4 h-4") + ' Back to Blog</a><span class="block text-xs font-semibold text-cyan uppercase tracking-widest mb-4">' + esc(post.category) + '</span><h1 class="font-syne text-3xl sm:text-5xl font-extrabold text-white leading-tight mb-6">' + esc(post.title) + '</h1><div class="flex items-center gap-5 text-xs text-white/40"><span class="flex items-center gap-1.5">' + icon("cal", "w-3.5 h-3.5") + " " + esc(post.date) + '</span><span class="flex items-center gap-1.5">' + icon("user", "w-3.5 h-3.5") + " " + esc(post.author) + '</span><span class="flex items-center gap-1.5">' + stars + '</span><span class="flex items-center gap-1.5">' + icon("thumb", "w-3.5 h-3.5") + " " + esc(post.likes) + '</span></div></div></section><section class="py-16 bg-background"><div class="max-w-3xl mx-auto px-6 sm:px-10"><div>' + body + "</div></div></section></div>";
+        var hi = main.querySelector("img"); hi.src = imgSrc(post.image); hi.alt = post.title;
+      }
+    }
+  }
+
+  /* Testimonials: "Share Your Experience" adds the visitor's review to the page, as on the live site */
+  var tBtn = $("[data-testimonial-share]");
+  if (tBtn) {
+    var tSection = null, tDraft = { name: "", company: "", country: "", rating: 5, text: "" };
+    var hero = tBtn.closest("section");
+    var tGrid = $$("section").map(function (sc) { return sc.querySelector(".grid.md\\:grid-cols-2"); }).filter(Boolean)[0];
+    var tFld = "flex w-full border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm rounded-none h-11 bg-white/8 border-white/10 text-white placeholder:text-white/30";
+    var tLab = "font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs text-white/40 uppercase tracking-wider";
+    var tSet = function (open) { tBtn.innerHTML = (open ? icon("x", "w-4 h-4") : icon("plus", "w-4 h-4")) + (open ? "Cancel" : "Share Your Experience"); tBtn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    var tClose = function () { if (tSection) { tSection.remove(); tSection = null; } tSet(false); };
+    tBtn.addEventListener("click", function () {
+      if (tSection) { tClose(); return; }
+      tSection = document.createElement("section");
+      tSection.className = "py-12 bg-navy-light border-b border-white/8";
+      var starsHtml = [1, 2, 3, 4, 5].map(function (i) { return '<button type="button" class="focus:outline-none" aria-label="' + i + ' star' + (i > 1 ? "s" : "") + '" data-v="' + i + '">' + icon("star", "w-6 h-6 transition-colors") + "</button>"; }).join("");
+      tSection.innerHTML = '<div class="max-w-2xl mx-auto px-6 sm:px-10"><h2 class="font-syne font-bold text-2xl text-white mb-6">Share Your Experience</h2><form class="space-y-4">' +
+        '<div class="grid sm:grid-cols-2 gap-4"><div class="space-y-1.5"><label class="' + tLab + '" for="tm-name">Your Name *</label><input id="tm-name" name="name" class="' + tFld + '" placeholder="Full name" required></div><div class="space-y-1.5"><label class="' + tLab + '" for="tm-co">Company</label><input id="tm-co" name="company" class="' + tFld + '" placeholder="Company name"></div></div>' +
+        '<div class="space-y-1.5"><label class="' + tLab + '" for="tm-country">Country</label><input id="tm-country" name="country" class="' + tFld + '" placeholder="e.g. Serbia"></div>' +
+        '<div class="space-y-1.5"><label class="' + tLab + '">Rating</label><div class="flex gap-1" data-tm-stars>' + starsHtml + '</div></div>' +
+        '<div class="space-y-1.5"><label class="' + tLab + '" for="tm-text">Your Review *</label><textarea id="tm-text" name="text" rows="4" class="flex min-h-[60px] w-full border px-3 py-2 text-base shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm rounded-none resize-none bg-white/8 border-white/10 text-white placeholder:text-white/30" placeholder="Tell us about your experience with ALLROAD..." required></textarea></div>' +
+        '<button type="submit" class="inline-flex items-center justify-center whitespace-nowrap text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 shadow h-9 px-4 py-2 bg-cyan hover:bg-cyan-dark text-white gap-2 rounded-none font-semibold">' + icon("plus", "w-4 h-4") + ' Submit Testimonial</button></form></div>';
+      hero.parentNode.insertBefore(tSection, hero.nextSibling);
+      tSet(true);
+      var f = tSection.querySelector("form"), row = tSection.querySelector("[data-tm-stars]");
+      ["name", "company", "country", "text"].forEach(function (k) { f.elements[k].value = tDraft[k]; f.elements[k].addEventListener("input", function () { tDraft[k] = f.elements[k].value; }); });
+      starRow(row, tDraft.rating);
+      $$("button", row).forEach(function (b) {
+        var v = +b.getAttribute("data-v");
+        b.addEventListener("mouseenter", function () { starRow(row, v); });
+        b.addEventListener("mouseleave", function () { starRow(row, tDraft.rating); });
+        b.addEventListener("click", function () { tDraft.rating = v; starRow(row, v); });
+      });
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!tDraft.name.trim() || !tDraft.text.trim()) return;
+        if (tGrid) {
+          var initials = tDraft.name.split(" ").map(function (w) { return w[0] || ""; }).join("").toUpperCase().slice(0, 2);
+          var card = document.createElement("div");
+          card.className = "border border-border p-7 hover:border-cyan/30 transition-colors";
+          var st = ""; for (var i = 0; i < tDraft.rating; i++) st += icon("star", "w-4 h-4 text-yellow-400 fill-yellow-400");
+          card.innerHTML = '<div class="flex gap-0.5 mb-4">' + st + '</div><p class="text-foreground/70 leading-relaxed text-sm mb-6">"' + esc(tDraft.text) + '"</p><div class="flex items-center gap-3 pt-4 border-t border-border"><div class="w-10 h-10 bg-cyan flex items-center justify-center text-white font-bold text-xs shrink-0">' + esc(initials) + '</div><div><p class="text-foreground font-semibold text-sm">' + esc(tDraft.name) + '</p><p class="text-muted-foreground text-xs">' + esc(tDraft.company) + (tDraft.country ? " · " + esc(tDraft.country) : "") + "</p></div></div>";
+          tGrid.insertBefore(card, tGrid.firstChild);
+        }
+        tDraft = { name: "", company: "", country: "", rating: 5, text: "" };
+        tClose();
+        toast("Thank you for your testimonial!");
       });
     });
   }
