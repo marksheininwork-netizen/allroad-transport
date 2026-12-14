@@ -22,7 +22,7 @@ kit.CONFIG.update({
     "cta": ("Get A Quote", "/GetQuote"), "topbar_tag": "NOVI SAD · SERBIA",
     "footer_about": "Full range of freight forwarding and chartering services around the world. Professionally. Reliably. On time.",
     "footer_note": "Transport and Logistics Services · Novi Sad, Serbia", "foot_big": "All roads will meet.",
-    "home_title": "ALLROAD | Global Freight Forwarding — All roads will meet.",
+    "home_title": "AllRoad", "title_name": "AllRoad",
     "theme_css": """:root{--ink:#17154a;--ink-2:#221f63;--ink-3:#2f2b7a;--paper:#f3f5f8;--paper-2:#e6ebf1;--line:#d5dce5;
 --accent:#009fe3;--accent-ink:#0070a3;--accent-soft:#dcf1fb;--accent-light:#6fd0ff;--sea:#312783;--glow:rgba(0,159,227,.3)}
 .site-footer .brand img.logo.wide{background:#fff;padding:.55rem .8rem;border-radius:12px;height:3.6rem}
