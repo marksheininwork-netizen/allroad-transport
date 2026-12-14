@@ -1,0 +1,4 @@
+:root{--ink:#17154a;--ink-2:#221f63;--ink-3:#2f2b7a;--paper:#f3f5f8;--paper-2:#e6ebf1;--line:#d5dce5;
+--accent:#009fe3;--accent-ink:#0070a3;--accent-soft:#dcf1fb;--accent-light:#6fd0ff;--sea:#312783;--glow:rgba(0,159,227,.3)}
+.site-footer .brand img.logo.wide{background:#fff;padding:.55rem .8rem;border-radius:12px;height:3.6rem}
+.a11y-btn{left:auto;right:1rem}.a11y-panel{left:auto;right:1rem}
