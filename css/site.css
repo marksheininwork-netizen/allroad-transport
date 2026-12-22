@@ -477,3 +477,7 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 .dark .meta-list li { border-color: var(--line-dark); }
 .dark .meta-list li span:first-child { color: var(--muted-dark); }
 .dark .meta-list li span:last-child, .dark .meta-list a { color: #fff; }
+
+/* Company and document library */
+@media (max-width:1240px){.site-header .nav,.header-actions .btn,.header-actions .search-trigger{display:none}.menu-toggle{display:grid}.header-actions{margin-left:auto}}
+.ww-new-card{display:block;transition:border-color .18s ease,background .18s ease}.ww-new-card:hover,.ww-new-card:focus-visible{border-color:var(--accent);background:var(--paper-2)}.ww-new-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.ww-doc-blank{min-height:clamp(17rem,55vh,34rem);max-width:65rem;margin-bottom:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;background:#fff;border:1px solid var(--line);border-radius:14px;text-align:center;color:var(--ink)}.ww-portrait-blank{min-height:clamp(18rem,48vh,30rem);background:var(--paper-2);border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:var(--ink);text-align:center}.ww-name-blank{min-height:1.8rem;border-bottom:1px solid var(--line);max-width:20rem}.ww-leadership{align-items:start}
