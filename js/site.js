@@ -1,3 +1,47 @@
+// Hosted-copy first-visit terms acceptance. No network requests or tracking.
+(function () {
+  "use strict";
+  var site = "AllRoad", base = "/allroad-transport", source = "https://allroad-transport.com/";
+  var version = "2026-12-22", key = "ww.site-terms:" + base, accepted = false;
+  function read(storage) { try { var v = JSON.parse(window[storage].getItem(key)); return !!(v && v.version === version && v.accepted === true); } catch(e) { return false; } }
+  accepted = read("localStorage") || read("sessionStorage");
+  var css = document.createElement("style");
+  css.textContent = "#ww-site-terms{box-sizing:border-box;width:min(92vw,480px);max-height:90dvh;margin:auto;padding:clamp(1.2rem,5vw,2rem);border:none;border-radius:20px;background:#fff;color:#16202c;font:inherit;text-align:left;box-shadow:0 24px 72px #0005;overflow:auto}#ww-site-terms::backdrop{background:#111b29ad}#ww-site-terms h2{font-size:1.65rem;line-height:1.15;margin:0 0 1rem;color:inherit}#ww-site-terms p{font-size:1rem;line-height:1.55;margin:.75rem 0;color:inherit}#ww-site-terms a{color:#235e88;text-decoration:underline;text-underline-offset:.15em}#ww-site-terms .ww-terms-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.2rem}#ww-site-terms button{font:inherit;font-weight:600;line-height:1.3;min-height:44px;padding:.65rem 1.1rem;border:1px solid #29415a;border-radius:999px;cursor:pointer;background:#29415a;color:white}#ww-site-terms [data-decline]{background:white;color:#29415a}#ww-site-terms button:focus-visible,#ww-site-terms a:focus-visible{outline:3px solid #397cc1;outline-offset:3px}.ww-copy-legal{padding:.8rem 1rem;text-align:center;font-size:.9rem}.ww-copy-legal a{color:inherit;text-decoration:underline;margin:0 .35rem}iframe[data-ww-map-src][hidden]{display:none!important}.ww-map-load{min-height:44px;padding:.65rem 1rem;border:1px solid currentColor;border-radius:.5rem;background:#fff;color:#243e59;cursor:pointer;font:inherit}";
+  document.head.append(css);
+  var footer = document.querySelector("footer");
+  if (footer) {
+    var legal = document.createElement("div");
+    legal.className = "ww-copy-legal";
+    legal.innerHTML = '<a href="' + base + '/site-terms.html">Website Terms of Use</a> · <a href="' + base + '/site-privacy.html">Privacy Notice</a>';
+    footer.append(legal);
+  }
+  // Optional third-party map requests require a separate action.
+  document.querySelectorAll("iframe[data-ww-map-src]").forEach(function(frame) {
+    var button = document.createElement("button");
+    button.type = "button"; button.className = "ww-map-load"; button.textContent = "Load Google Maps";
+    frame.hidden = true; frame.before(button);
+    button.addEventListener("click", function() { frame.src = frame.getAttribute("data-ww-map-src"); frame.hidden = false; button.remove(); });
+  });
+  if (accepted) return;
+  var dialog = document.createElement("dialog");
+  dialog.id = "ww-site-terms"; dialog.setAttribute("aria-labelledby","ww-site-terms-title");
+  dialog.innerHTML = '<h2 id="ww-site-terms-title">Welcome to ' + site + '</h2><p>Before continuing, review the <a href="' + base + '/site-terms.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="' + base + '/site-privacy.html" target="_blank" rel="noopener">Privacy Notice</a> for this hosted website copy.</p><p>This copy is operated by Wholewren; its contact form sends enquiries to Wholewren, not directly to the original business. Acceptance does not opt you into optional tracking or marketing.</p><div class="ww-terms-actions"><button type="button" data-accept>Accept terms &amp; continue</button><button type="button" data-decline>Decline &amp; leave</button></div>';
+  document.body.append(dialog);
+  dialog.addEventListener("cancel",function(event){ if (!accepted) event.preventDefault(); });
+  function block(event) { if (!accepted) { event.preventDefault(); event.stopImmediatePropagation(); } }
+  document.addEventListener("submit",block,true);
+  dialog.querySelector("[data-accept]").addEventListener("click",function(){
+    accepted = true;
+    var entry = JSON.stringify({version: version, accepted:true, acceptedAt:new Date().toISOString()});
+    try { localStorage.setItem(key,entry); } catch(e) { try { sessionStorage.setItem(key,entry); } catch(e2) {} }
+    if (typeof dialog.close === "function") dialog.close(); else document.body.children && Array.prototype.forEach.call(document.body.children,function(child){ if(child!==dialog)child.inert=false; });
+    dialog.remove(); document.removeEventListener("submit",block,true);
+  });
+  dialog.querySelector("[data-decline]").addEventListener("click",function(){ window.location.assign(source); });
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else { dialog.setAttribute("open",""); dialog.setAttribute("aria-modal","true"); dialog.style.position="fixed"; dialog.style.top="12vh"; dialog.style.zIndex="2147483647"; Array.prototype.forEach.call(document.body.children,function(child){ if(child!==dialog)child.inert=true; }); dialog.querySelector("[data-accept]").focus(); }
+})();
+
 /* TransContinental — site behaviour. Plain JavaScript, no outside calls. */
 (function () {
   "use strict";
@@ -165,3 +209,4 @@
   // ---------------------------------------------------------------- footer year
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
