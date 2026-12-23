@@ -85,7 +85,7 @@
   var dlg = $("#search"), input = dlg && $("input", dlg), list = dlg && $(".search-results", dlg), index = null;
   function loadIndex(cb) {
     if (index) return cb();
-    fetch(BASE + "/search-index.json").then(function (r) { return r.json(); }).then(function (d) { index = d; cb(); }).catch(function () { index = []; cb(); });
+    fetch(BASE + "/search-index.json?v=20261223-leadership").then(function (r) { return r.json(); }).then(function (d) { index = d; cb(); }).catch(function () { index = []; cb(); });
   }
   function render(q) {
     q = (q || "").trim().toLowerCase();
